@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @page {
+      size: A4;
+      margin: 2.5cm;
+      @bottom-right {
+        content: "Page " counter(page) " sur " counter(pages);
+        font-size: 9px;
+        color: #666;
+      }
+    }
+
+    body {
+      font-family: 'Times New Roman', 'DejaVu Serif', serif;
+      font-size: 11pt;
+      line-height: 1.6;
+      color: #1a1a1a;
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 1cm;
+      margin-bottom: 1cm;
+    }
+
+    .doc-title {
+      font-size: 16pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .reference {
+      font-size: 9pt;
+      color: #666;
+      margin-top: 0.3cm;
+    }
+
+    .content {
+      text-align: justify;
+    }
+
+    .content p {
+      margin-bottom: 0.4cm;
+    }
+
+    h1, h2, h3 {
+      color: #1a1a1a;
+      page-break-after: avoid;
+    }
+
+    h2 {
+      font-size: 12pt;
+      margin-top: 1.2cm;
+      margin-bottom: 0.4cm;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 0.2cm;
+    }
+
+    .article {
+      margin-bottom: 0.8cm;
+    }
+
+    .signature-block {
+      margin-top: 2cm;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .signature-box {
+      width: 45%;
+      border-top: 1px solid #333;
+      padding-top: 0.5cm;
+      text-align: center;
+      font-size: 10pt;
+    }
+
+    .watermark {
+      position: fixed;
+      bottom: 0.5cm;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 8pt;
+      color: #ccc;
+    }
+
+    .disclaimer {
+      margin-top: 2cm;
+      padding: 0.5cm;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      font-size: 8pt;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- En-tête du document -->
+  <div class="header">
+    <div class="doc-title">{{ doc_type }}</div>
+    <div class="reference">
+      Réf : LD-{{ reference }} — Généré le {{ generated_at|date:"d/m/Y à H:i" }}
+    </div>
+  </div>
+
+  <!-- Contenu juridique généré par IA -->
+  <div class="content">
+    {{ content|linebreaks }}
+  </div>
+
+  <!-- Disclaimer légal -->
+  <div class="disclaimer">
+    LegalDoc AI fournit des modèles de documents à titre informatif.
+    Ces documents ne constituent pas un conseil juridique. Pour les enjeux
+    importants, consultez un avocat qualifié.
+  </div>
+
+  <!-- Watermark -->
+  <div class="watermark">Généré par LegalDoc AI — legaldoc.ai</div>
+</body>
+</html>

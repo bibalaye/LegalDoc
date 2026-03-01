@@ -1,0 +1,51 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+dist/
+build/
+*.egg-info/
+
+# Django
+db.sqlite3
+.env
+media/
+static/
+legaldoc_backend/media/
+legaldoc_backend/static/
+legaldoc_backend/staticfiles/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vite
+legaldoc_front/dist/
+legaldoc_front/dist-ssr/
+*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+legaldoc.md
+MASTER_CONTEXT.md   
+SESSION_PROTOCOL.md
+TASK.md
