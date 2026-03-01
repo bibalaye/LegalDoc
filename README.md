@@ -98,4 +98,4 @@ root/
 ```
 
 ## 📝 À propos
-Développé par **Beye Tech** pour moderniser l'accès aux services juridiques en Afrique et en Europe.
+Développé par **abibou** pour moderniser l'accès aux services juridiques en Afrique et en Europe.
